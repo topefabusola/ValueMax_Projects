@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess My Number Game</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #03071f;
+            margin: 0 auto;
+            height: 100vh;
+                display: flex;
+        }
+
+        .wrapper {
+            max-width: 600px;
+            margin-top: auto;
+            margin-bottom: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #fefefe;
+        }
+
+        .auto {
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #03071f;
+        }
+
+        input {
+            padding: 10px 15px;
+            border: 1px solid #007BFF;
+            border-radius: 5px;
+        }
+
+        .nav-buttons {
+            display: inline-block;
+            margin: 10px 0;
+            color: #007BFF;
+            text-decoration: none;
+                padding: 10px 15px;
+                border: 1px solid #007BFF;
+                border-radius: 5px;
+        }
+
+        .nav-buttons:hover {
+            color: #ffffff;
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrapper auto">
+    <h1>Welcome to the Guess My Number Game</h1>
+        <p>Try to guess the number I'm thinking of between 1 and 20!</p>
+
+    <input type="number" id="guess" placeholder="Guess the number">
+    <p id="feedback">Start Guessing!</p>
+    <button id="submit" class="nav-buttons">Guess</button>
+    <h3 id="score"></h3>
+    <h2 id="highestscore"></h2>
+    <button id="reset" class="nav-buttons" style="display:none">Reset Game</button>
+    </div>
+    
+    <script>
+        let secretNumber = Math.floor(Math.random() * 20) + 1;
+        let submitButton = document.getElementById("submit");
+        let feedback = document.getElementById("feedback");
+        let score = document.getElementById("score");
+        let highestScore = document.getElementById("highestscore");
+        let resetButton = document.getElementById("reset");
+        let body = document.querySelector("body");
+
+        console.log("Secret Number (for testing purposes): " + secretNumber);
+
+        let currentScore = 10;
+        let highScore = 0;
+
+        submitButton.addEventListener("click", function() {
+            let userGuess = Number(document.getElementById("guess").value);
+            if (userGuess < 0 || userGuess > 20 || isNaN(userGuess)) {
+                feedback.textContent = "Invalid input. Please enter a number between 0 and 20.";
+                feedback.style.color = "red";
+                currentScore--;
+            } else if (userGuess < secretNumber) {
+                feedback.textContent = "Too low! Try again.";
+                feedback.style.color = "blue";
+                currentScore--;
+            } else if (userGuess > secretNumber) {
+                feedback.textContent = "Too high! Try again.";
+                feedback.style.color = "orange";
+                currentScore--;
+            } else if (userGuess === secretNumber) {
+                feedback.textContent = "Congratulations! You guessed the number!";
+                feedback.style.color = "green";
+                currentScore;
+                score.textContent = `Your Score: ${currentScore}`;
+                resetButton.style.display = "inline-block";
+                submitButton.style.display = "none";
+                body.style.backgroundColor = "green";
+                if (currentScore > highScore) {
+                    highScore = currentScore;
+                    highestScore.textContent = `Highest Score: ${highScore}`;
+                }
+            }
+        });
+
+        resetButton.addEventListener("click", function() {
+            secretNumber = Math.floor(Math.random() * 20) + 1;
+            console.log("New Secret Number (for testing purposes): " + secretNumber);
+            feedback.textContent = "Start Guessing!";
+            feedback.style.color = "black";
+            currentScore = 10;
+            score.textContent = ``;
+            resetButton.style.display = "none";
+            submitButton.style.display = "inline-block";
+            document.getElementById("guess").value = "";
+            body.style.backgroundColor = "#03071f";
+        });
+
+    </script>
+</body>
+</html>

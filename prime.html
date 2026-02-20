@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Number Determiner</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #03071f;
+            margin: 0 auto;
+            height: 100vh;
+                display: flex;
+        }
+
+        .wrapper {
+            max-width: 600px;
+            margin-top: auto;
+            margin-bottom: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #fefefe;
+        }
+
+        .auto {
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #03071f;
+        }
+
+        input {
+            padding: 10px 15px;
+            border: 1px solid #007BFF;
+            border-radius: 5px;
+        }
+
+        .nav-buttons {
+            display: inline-block;
+            margin: 10px 0;
+            color: #007BFF;
+            text-decoration: none;
+                padding: 10px 15px;
+                border: 1px solid #007BFF;
+                border-radius: 5px;
+        }
+
+        .nav-buttons:hover {
+            color: #ffffff;
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrapper auto">
+    <h1>Welcome to the Prime Number Determiner</h1>
+        <p>Find out if a number is a prime number between the numbers 20 to 40!</p>
+
+    <input type="text" id="enter" placeholder="Enter the number">
+    <p id="feedback">Start Typing ...</p>
+    <button id="submit" class="nav-buttons">Find Out</button>
+    </div>
+    
+    <script>
+        let primefeedback = document.getElementById("feedback");
+        let primebtn = document.getElementById("submit");
+        let primebody = document.querySelector("body");
+
+
+        primebtn.addEventListener("click", function (){
+            let numenter = Number(document.getElementById("enter").value);
+            while (numenter < 20 || numenter > 40 || isNaN(numenter)) {
+                primefeedback.innerHTML = `<h3>Please enter a number between 20 and 40.</h3>`;
+                primefeedback.style.color = "red";
+                primebody.style.backgroundColor = "red"
+                return;
+            }
+            // while (numenter >= 20 && numenter <= 40) {
+            //     if (numenter === 23 || numenter === 29 || numenter === 31 || numenter === 37) {
+            //         primefeedback.textContent = `${numenter} is a prime number!`;
+            //         primefeedback.style.color = "green";
+            //         return;
+            //     } else {
+            //         primefeedback.textContent = `${numenter} is not a prime number.`;
+            //         primefeedback.style.color = "blue";
+            //         return;
+            //     }
+            // }
+            while (numenter >= 20 && numenter <=40) {
+                if (numenter % 2 === 0 || numenter % 3 === 0 || numenter % 5 === 0 || numenter % 7 === 0) {
+                    primefeedback.innerHTML = `<h3>${numenter} is not a prime number.</h3>`;
+                    primefeedback.style.color = "blue";
+                    primebody.style.backgroundColor = "blue";
+                    return;
+                } else {
+                    primefeedback.innerHTML = `<h3>${numenter} is a prime number!</h3>`;
+                    primefeedback.style.color = "green";
+                    primebody.style.backgroundColor = "green";
+                    return;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

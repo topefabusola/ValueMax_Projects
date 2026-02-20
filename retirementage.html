@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Age Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #03071f;
+            margin: 0 auto;
+            height: 100vh;
+                display: flex;
+        }
+
+        .wrapper {
+            max-width: 600px;
+            margin-top: auto;
+            margin-bottom: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #fefefe;
+        }
+
+        .auto {
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #03071f;
+        }
+
+        button {
+            display: inline-block;
+            margin: 10px 0;
+            color: #007BFF;
+            text-decoration: none;
+                padding: 10px 15px;
+                border: 1px solid #007BFF;
+                border-radius: 5px;
+        }
+
+        button:hover {
+            color: #ffffff;
+            background-color: #0056b3;
+        }
+
+        form {
+            display: inline-block;
+            margin: 10px auto;
+            width: 80%;
+        }
+
+        input {
+            padding: 10px 15px;
+            border: 1px solid #007BFF;
+            border-radius: 5px;
+            width: 80%;
+            max-width: 250px;
+        }
+
+        p {
+            padding: 10px 15px;
+                font-size: 20px;
+        }
+
+       
+        .nav-buttons {
+            display: inline-block;
+            color: #007BFF;
+            text-decoration: none;
+                padding: 10px 15px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrapper auto">
+        <h1 class="auto">Welcome to the Retirement Age Calculator</h1>
+        <p class="auto">Find out how long you'll be working before retirement.</p>
+        
+            <input type="number" id="birthyear" placeholder="What year?">
+            <p id="warning"></p>
+            <button id="calculate">Calculate Retirement Age</button><br><br>
+    
+        <a class="nav-buttons" href="index.html">Back to Home</a>
+    </div>
+
+
+    <script>
+
+        let mycalculate = document.getElementById("calculate");
+        let mybirthyear = document.getElementById("birthyear");
+        let mywarning = document.getElementById("warning");
+        let retirementAge = 65;
+        let age;
+        let yearsToRetire;
+        let currentYear = new Date().getFullYear();
+
+        retirecalc = function () {
+        age = currentYear - Number(mybirthyear.value);
+        yearsToRetire = retirementAge - age;
+        }
+
+        mycalculate.addEventListener ("click", ()=> {
+            retirecalc();
+            if (yearsToRetire > 0) {
+                mywarning.innerHTML = `You have ${yearsToRetire} years left until retirement.`;
+            } else if (yearsToRetire === 0) {
+                mywarning.innerHTML = `Congratulations! You can retire this year!`;
+            } else {
+                mywarning.innerHTML = `You have been eligible for retirement for ${Math.abs(yearsToRetire)} years.`;
+            }
+        })
+
+
+
+
+
+        // let currentDate = new Date();
+        // console.log(currentDate);
+
+        // let currentYear = new Date().getFullYear();
+        // console.log(currentYear);
+
+        // let currentMonth = new Date().getMonth() + 1; // Months are zero-indexed
+        // console.log(currentMonth);
+
+        // let currentDay = new Date().getDate();
+        // console.log(currentDay);
+
+        // let currentHour = new Date().getHours();
+        // console.log(currentHour);
+
+        // let currentMinute = new Date().getMinutes();
+        // console.log(currentMinute);
+
+        // let currentSecond = new Date().getSeconds();
+        // console.log(currentSecond);
+    </script>
+</body>
+</html>

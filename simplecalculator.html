@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #03071f;
+            margin: 0 auto;
+            height: 100vh;
+                display: flex;
+        }
+
+        .wrapper {
+            max-width: 600px;
+            margin-top: auto;
+            margin-bottom: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #fefefe;
+        }
+
+        .auto {
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #03071f;
+        }
+
+        .keys {
+            display: inline-block;
+            margin: 10px 0;
+            color: #007BFF;
+            text-decoration: none;
+                padding: 10px 15px;
+                border: 1px solid #007BFF;
+                border-radius: 5px;
+        }
+
+        .keys:hover {
+            color: #ffffff;
+            background-color: #0056b3;
+        }
+
+        input {
+            padding: 10px 15px;
+            border: 1px solid #007BFF;
+            border-radius: 5px;
+        }
+
+        span {
+            padding: 10px 15px;
+                font-size: 20px;
+        }
+
+        #equals {
+            background-color: #007BFF;
+            color: white;
+            width: 30%;
+            max-width: 200px;
+        }
+
+        .nav-buttons {
+            display: inline-block;
+            color: #007BFF;
+            text-decoration: none;
+                padding: 10px 15px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrapper auto">
+        <h1 class="auto">Welcome to the Simple Calculator</h1>
+        <p class="auto">Perform basic arithmetic operations using our simple calculator.</p>
+
+        <input type="number" id="num1" placeholder="Enter first number">
+        <span id="symbol"></span>
+        <input type="number" id="num2" placeholder="Enter second number">
+        <span id="result"></span>
+        <div class="auto">
+            <button class="keys">+</button>
+            <button class="keys">-</button>
+            <button class="keys">×</button>
+            <button class="keys">÷</button><br>
+        </div>
+        <a class="nav-buttons" href="index.html">Back to Home</a>
+    </div>
+
+
+    <script>
+        let firstnum;
+        let secondnum;
+        let mysymbol;
+        let myresult;
+
+        let commonfunction = function() {
+            firstnum = Number(document.getElementById("num1").value);
+            secondnum = Number(document.getElementById("num2").value);
+            mysymbol = document.getElementById("symbol");
+            myresult = document.getElementById("result");
+        }
+
+
+        let mykeys=document.querySelectorAll(".keys");
+
+        mykeys[0].addEventListener("click", ()=>{
+            commonfunction();
+            let finalresult=firstnum+secondnum;
+            mysymbol.innerHTML = "+";
+            myresult.innerHTML = `= ${finalresult}`;
+            
+        })
+
+        mykeys[1].addEventListener("click", ()=>{
+            commonfunction();
+            let finalresult=firstnum-secondnum;
+            mysymbol.innerHTML = "-";
+            myresult.innerHTML = `= ${finalresult}`;
+            
+        })
+
+        mykeys[2].addEventListener("click", ()=>{
+            commonfunction();
+            let finalresult=firstnum*secondnum;
+            mysymbol.innerHTML = "×";
+            myresult.innerHTML = `= ${finalresult}`;
+            
+        })
+
+        mykeys[3].addEventListener("click", ()=>{
+            commonfunction();
+            let finalresult=firstnum/secondnum;
+                mysymbol.innerHTML = "÷";
+                myresult.innerHTML = `= ${finalresult}`;
+                      
+        })
+
+        </script>
+
+
+</body>
+</html>

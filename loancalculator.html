@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #03071f;
+            margin: 0 auto;
+            height: 100vh;
+                display: flex;
+        }
+
+        .wrapper {
+            max-width: 600px;
+            margin-top: auto;
+            margin-bottom: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #fefefe;
+        }
+
+        .auto {
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #03071f;
+        }
+
+        button {
+            display: inline-block;
+            margin: 10px 0;
+            color: #007BFF;
+            text-decoration: none;
+                padding: 10px 15px;
+                border: 1px solid #007BFF;
+                border-radius: 5px;
+        }
+
+        button:hover {
+            color: #ffffff;
+            background-color: #0056b3;
+        }
+
+        form {
+            display: inline-block;
+            margin: 10px auto;
+            width: 80%;
+        }
+
+        input {
+            padding: 10px 15px;
+            border: 1px solid #007BFF;
+            border-radius: 5px;
+            width: 80%;
+            max-width: 250px;
+        }
+
+        select {
+            padding: 10px 15px;
+            border: 1px solid #007BFF;
+            border-radius: 5px;
+            width: 80%;
+            max-width: fit-content;
+            text-align: center;
+        }
+
+        p {
+            padding: 10px 15px;
+                font-size: 20px;
+        }
+
+       
+        .nav-buttons {
+            display: inline-block;
+            color: #007BFF;
+            text-decoration: none;
+                padding: 10px 15px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrapper auto">
+        <h1 class="auto">Welcome to the Loan Calculator</h1>
+        <p class="auto">Find out how much your loan will cost over time.</p>
+        <form>
+            <input type="number" id="principal" placeholder="How much are you borrowing?"><br><br>
+            <select id="duration">
+                <option value="0" selected disabled>How long will you be borrowing?</option>
+                <option value="1">1 month @ 20% per annum</option>
+                <option value="2">3 months @ 18% per annum</option>
+                <option value="3">6 months @ 17% per annum</option>
+                <option value="4">9 months @ 16% per annum</option>
+                <option value="5">1 year @ 15% per annum</option>
+            </select>
+            <p id="warning"></p>
+        <button id="borrow">Borrow Now</button><br><br>
+        </form>
+        <a class="nav-buttons" href="index.html">Back to Home</a>
+    </div>
+
+
+    <script>
+        
+        let myprincipal;
+        let myduration;
+        let mywarning;
+        let myborrow;
+        let interest;
+        let balance;
+        let monthly;
+
+        let loan = function() {
+            myprincipal = Number(document.getElementById("principal").value);
+            myduration = document.getElementById("duration").value;
+            mywarning = document.getElementById("warning");
+            myborrow = document.getElementById("borrow");
+        }
+
+        let durationvalues = document.querySelectorAll("select");
+
+        durationvalues[0].addEventListener("click", ()=>{
+            loan();
+            if (myduration === "1") {
+                interest = myprincipal * 0.2 / 12;
+                balance = myprincipal + interest;
+                monthly = balance;
+            } else if (myduration === "2") {
+                interest = myprincipal * 0.18 / 4;
+                balance = myprincipal + interest;
+                monthly = balance / 3;
+            } else if (myduration === "3") {
+                interest = myprincipal * 0.17 / 2;
+                balance = myprincipal + interest;
+                monthly = balance / 6;
+            } else if (myduration === "4") {
+                interest = myprincipal * 0.16 * 0.75;
+                balance = myprincipal + interest;
+                monthly = balance / 9;
+            } else if (myduration === "5") {
+                interest = myprincipal * 0.15;
+                balance = myprincipal + interest;
+                monthly = balance / 12;
+            } else {
+                interest = 0;
+                balance = 0;
+            }
+            mywarning.innerHTML = `Your interest will be: N${interest.toFixed(2)}<br>Your total repayment will be: N${balance.toFixed(2)}<br>Your monthly payment will be: N${monthly.toFixed(2)}`;
+            
+        })
+
+
+
+        </script>
+
+
+</body>
+</html>
